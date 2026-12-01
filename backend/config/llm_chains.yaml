@@ -1,0 +1,73 @@
+# Per-provider rate limits and circuit breaker settings (free tier defaults)
+providers:
+  gemini:
+    env_key: GEMINI_API_KEY
+    rpm: 20
+    burst: 8
+    timeout_seconds: 60
+    circuit_breaker:
+      failure_threshold: 4
+      cooldown_seconds: 45
+
+  groq:
+    env_key: GROQ_API_KEY
+    rpm: 25
+    burst: 5
+    timeout_seconds: 45
+    circuit_breaker:
+      failure_threshold: 3
+      cooldown_seconds: 60
+
+  openrouter:
+    env_key: OPENROUTER_API_KEY
+    rpm: 15
+    burst: 3
+    timeout_seconds: 60
+    circuit_breaker:
+      failure_threshold: 3
+      cooldown_seconds: 90
+
+# Per-task ordered fallback chains
+tasks:
+  extract:
+    temperature: 0.1
+    max_tokens: 4096
+    models:
+      - provider: gemini
+        model: gemini/gemini-3.5-flash-lite
+      - provider: gemini
+        model: gemini/gemini-3.1-flash-lite
+      - provider: groq
+        model: groq/llama-3.1-8b-instant
+      - provider: openrouter
+        model: openrouter/meta-llama/llama-3.2-3b-instruct:free
+
+  analyze:
+    temperature: 0.2
+    max_tokens: 4096
+    models:
+      - provider: gemini
+        model: gemini/gemini-3.5-flash-lite
+      - provider: gemini
+        model: gemini/gemini-3.5-flash
+      - provider: gemini
+        model: gemini/gemini-3.1-flash-lite
+      - provider: groq
+        model: groq/llama-3.3-70b-versatile
+      - provider: openrouter
+        model: openrouter/qwen/qwen3-32b:free
+
+  brief:
+    temperature: 0.2
+    max_tokens: 8192
+    models:
+      - provider: gemini
+        model: gemini/gemini-3.5-flash-lite
+      - provider: gemini
+        model: gemini/gemini-3-flash-preview
+      - provider: gemini
+        model: gemini/gemini-3.1-flash-lite
+      - provider: groq
+        model: groq/llama-3.3-70b-versatile
+      - provider: openrouter
+        model: openrouter/deepseek/deepseek-r1-0528:free

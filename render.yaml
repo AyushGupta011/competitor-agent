@@ -1,0 +1,26 @@
+# Deployment blueprint for Render (free web service) + Neon/Supabase free Postgres + Vercel frontend
+services:
+  - type: web
+    name: signal-stack-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SYNC_DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+      - key: ENABLE_LOCAL_SCHEDULER
+        value: "false"
+      - key: LLM_CONFIG_PATH
+        value: "/app/config/llm_chains.yaml"

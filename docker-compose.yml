@@ -1,0 +1,51 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: signalstack-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-signalstack}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-signalstack}
+      POSTGRES_DB: ${POSTGRES_DB:-signalstack}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-signalstack} -d ${POSTGRES_DB:-signalstack}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: signalstack-backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-signalstack}:${POSTGRES_PASSWORD:-signalstack}@db:5432/${POSTGRES_DB:-signalstack}
+      SYNC_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-signalstack}:${POSTGRES_PASSWORD:-signalstack}@db:5432/${POSTGRES_DB:-signalstack}
+      LLM_CONFIG_PATH: /app/config/llm_chains.yaml
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head && uvicorn signal_stack.interface.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: signalstack-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

@@ -1,0 +1,23 @@
+# Environments
+.env
+.env.local
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# Local artifacts / uploads / logs
+*.log
+backend/uploads/
+docs/

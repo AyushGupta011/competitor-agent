@@ -1,0 +1,9 @@
+{
+  "company": "MeetUniversity",
+  "summary": "Audited 45 source(s): 0 dead, 7 duplicate host group(s), 0 declining/low-yield, 0 recommended addition(s).",
+  "dead_urls": 0,
+  "duplicate_host_groups": 7,
+  "declining_sources": 0,
+  "recommended_additions": 0,
+  "recommended_removals": 0
+}

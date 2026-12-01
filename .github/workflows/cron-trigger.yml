@@ -1,0 +1,21 @@
+name: Signal Stack Scheduled Cron Trigger
+
+on:
+  schedule:
+    # Run every hour to process any due weekly_brief or monthly_audit jobs in PostgreSQL
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+jobs:
+  trigger-cron:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Signal Stack /api/cron/tick
+        run: |
+          if [ -z "${{ secrets.SIGNAL_STACK_API_URL }}" ]; then
+            echo "SIGNAL_STACK_API_URL secret not configured; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST "${{ secrets.SIGNAL_STACK_API_URL }}/api/cron/tick" \
+            -H "X-Cron-Secret: ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json"

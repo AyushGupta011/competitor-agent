@@ -1,0 +1,28 @@
+{
+  "company_id": "e65eaf8e-1ea1-413b-8735-7777594230f7",
+  "name": "MeetUniversity",
+  "url": "https://www.meetuniversity.com",
+  "industry": "Education Technology & Study Abroad Consulting",
+  "verified_facts": 8,
+  "assumptions": 0,
+  "interview_questions": [],
+  "candidates_scanned": 60,
+  "approved_sources": 45,
+  "competitors_found": [
+    "ApplyBoard",
+    "IDP Education",
+    "LeapScholar",
+    "Leverage Edu",
+    "Shiksha Study Abroad",
+    "Yocket"
+  ],
+  "restricted_sources": 11,
+  "snapshots_total": 32,
+  "signals_total": 57,
+  "brief_id": "64bcdce8-c1db-4b9a-8ff9-c0ac3af8e759",
+  "brief_items_count": 27,
+  "brief_appendix_count": 17,
+  "all_brief_claims_linked_to_db": true,
+  "brief_model": "gemini/gemini/gemini-3.5-flash-lite",
+  "duration_seconds": 314.58
+}

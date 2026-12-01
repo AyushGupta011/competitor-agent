@@ -1,0 +1,88 @@
+{
+  "company_id": "bd3940ff-fb37-4789-8778-4af200dab86e",
+  "name": "Linear",
+  "url": "https://linear.app",
+  "industry": "Software Development Tools",
+  "verified_facts": 6,
+  "assumptions": 1,
+  "interview_questions": [
+    {
+      "turn": 1,
+      "question": "Given that Linear is trusted by over 50,000 companies ranging from fast-growing startups like Ramp to AI leaders like OpenAI, which specific customer segment or company size currently drives the majority of your expansion and Net Revenue Retention (NRR)?",
+      "skipped": false,
+      "follow_up_of": null
+    },
+    {
+      "turn": 2,
+      "question": "Since high-velocity SaaS startups and mid-market engineering organizations replacing legacy trackers are driving your expansion, which specific competitors\u2014such as Jira, Shortcut, or emerging AI-native project tools\u2014are you most frequently displacing or losing deals to in this segment?",
+      "skipped": false,
+      "follow_up_of": "3ce64bfe-d120-49cf-92d2-97ce26f07e48"
+    },
+    {
+      "turn": 3,
+      "question": "Since you frequently displace Jira and Asana in mid-market engineering teams, what are the primary friction points or feature gaps\u2014such as enterprise compliance, custom reporting, or deep cross-departmental workflows\u2014that still cause you to lose deals to Jira in larger organizations?",
+      "skipped": false,
+      "follow_up_of": "1717bea8-1710-4602-b5a6-5be514f7e8d0"
+    },
+    {
+      "turn": 4,
+      "question": "Given that Jira remains a formidable competitor due to enterprise compliance and reporting features, how does Linear's product roadmap specifically address these enterprise gaps to accelerate movement upmarket without compromising the speed and simplicity that defines your core brand?",
+      "skipped": true,
+      "follow_up_of": "18350a11-a5fd-474f-bee0-3b4c335813ba"
+    },
+    {
+      "turn": 5,
+      "question": "With Linear integrating more AI workflows into product development, how are you pricing and monetizing these AI features relative to your core tiers (Basic, Business, Enterprise), and are you seeing willingness-to-pay for usage-based add-ons or seat-expansion?",
+      "skipped": false,
+      "follow_up_of": null
+    },
+    {
+      "turn": 6,
+      "question": "Since engineering teams primarily adopt Linear for speed, keyboard-first workflows, and AI agent issue triage, how are you measuring the impact of these AI agent features on team productivity and time-to-ship compared to traditional issue tracking?",
+      "skipped": false,
+      "follow_up_of": "22fa23a3-ddcd-4b4c-82e8-e8d22baa7188"
+    },
+    {
+      "turn": 7,
+      "question": "Since engineering teams heavily value your keyboard-first workflows and GitHub/GitLab sync, what are the primary distribution channels or organic motions\u2014such as developer word-of-mouth or open-source community adoption\u2014that consistently drive new teams into your funnel?",
+      "skipped": false,
+      "follow_up_of": "22fa23a3-ddcd-4b4c-82e8-e8d22baa7188"
+    },
+    {
+      "turn": 8,
+      "question": "Given the heavy reliance on organic developer word-of-mouth and high-velocity adoption by engineering teams, what strategic shifts or new distribution motions are you testing to reliably capture top-down enterprise software procurement budgets rather than bottom-up team adoption alone?",
+      "skipped": false,
+      "follow_up_of": "31d041b5-c39a-49f5-ada7-a27024fd390b"
+    },
+    {
+      "turn": 9,
+      "question": "Looking ahead at the biggest strategic risks to Linear's continued hyper-growth, what external market shift or product trend\u2014such as hyperscalers bundling issue tracking into developer suites or new AI-native code environments replacing project planning entirely\u2014keeps you up at night most?",
+      "skipped": false,
+      "follow_up_of": null
+    },
+    {
+      "turn": 10,
+      "question": "Given the repeating pattern in recent turns, let's look at external intelligence signals: what specific leading indicators or market metrics\u2014such as competitor enterprise feature announcements, shifts in developer tool budgets, or emerging AI coding agent architectures\u2014would cause you to fundamentally alter your product or go-to-market strategy this year?",
+      "skipped": false,
+      "follow_up_of": null
+    }
+  ],
+  "candidates_scanned": 60,
+  "approved_sources": 34,
+  "competitors_found": [
+    "Asana",
+    "GitHub",
+    "Jira",
+    "Jira and Asana",
+    "Shortcut"
+  ],
+  "restricted_sources": 8,
+  "snapshots_total": 25,
+  "signals_total": 41,
+  "brief_id": "46469d0d-4437-4952-808a-3351fe59e49a",
+  "brief_items_count": 28,
+  "brief_appendix_count": 16,
+  "all_brief_claims_linked_to_db": true,
+  "brief_model": "gemini/gemini/gemini-3.5-flash-lite",
+  "duration_seconds": 407.15
+}

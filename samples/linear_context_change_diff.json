@@ -1,0 +1,102 @@
+{
+  "company": "Linear",
+  "previous_context_version": 1,
+  "new_context_version": 2,
+  "summary": "Linear's strategic pivot toward autonomous AI coding agents and PR-to-issue orchestration necessitates a shift in monitoring. Sources focusing on general project management comparisons (Asana/ClickUp) are deprioritized, while sources covering Jira, GitHub, and AI-native engineering workflows are maintained or elevated to reflect the new focus on developer runtime and agentic integration.",
+  "rescored_count": 34,
+  "flagged_count": 5,
+  "new_sources_added": 0,
+  "sample_diffs": [
+    {
+      "title": "Pricing \u2013 Linear",
+      "old_score": 1.0,
+      "new_score": 1.0,
+      "old_status": "approved",
+      "new_status": "approved",
+      "flagged": false,
+      "reason": "Pricing remains critical as Linear monetizes AI features and moves upmarket."
+    },
+    {
+      "title": "Linear \u2013 The system for product development",
+      "old_score": 1.0,
+      "new_score": 1.0,
+      "old_status": "approved",
+      "new_status": "approved",
+      "flagged": false,
+      "reason": "Core product messaging now centers on AI agent orchestration."
+    },
+    {
+      "title": "Jira vs Linear vs Asana: Best SaaS PM Tools for Dev Teams",
+      "old_score": 0.95,
+      "new_score": 0.6,
+      "old_status": "approved",
+      "new_status": "approved",
+      "flagged": false,
+      "reason": "Asana/ClickUp comparisons are less relevant; focus remains on Jira/GitHub competition."
+    },
+    {
+      "title": "Linear vs. Shortcut Comparison November 2026 | G2",
+      "old_score": 0.95,
+      "new_score": 0.8,
+      "old_status": "approved",
+      "new_status": "approved",
+      "flagged": false,
+      "reason": "Shortcut remains a relevant competitor in the engineering planning space."
+    },
+    {
+      "title": "GitHub vs. Linear Comparison November 2026 | G2",
+      "old_score": 0.95,
+      "new_score": 1.0,
+      "old_status": "approved",
+      "new_status": "approved",
+      "flagged": false,
+      "reason": "GitHub is a primary competitor for developer runtime and issue integration."
+    },
+    {
+      "title": "Switch to Linear \u2013 Linear",
+      "old_score": 0.95,
+      "new_score": 0.9,
+      "old_status": "approved",
+      "new_status": "approved",
+      "flagged": false,
+      "reason": "Migration data from Jira is vital for upmarket movement."
+    },
+    {
+      "title": "Migration guide \u2013 Linear",
+      "old_score": 0.95,
+      "new_score": 0.8,
+      "old_status": "approved",
+      "new_status": "approved",
+      "flagged": false,
+      "reason": "Migration pathways are essential for capturing engineering teams."
+    },
+    {
+      "title": "About \u2013 Linear",
+      "old_score": 0.95,
+      "new_score": 0.7,
+      "old_status": "approved",
+      "new_status": "approved",
+      "flagged": false,
+      "reason": "Company mission alignment with AI-first development."
+    },
+    {
+      "title": "How AI is Reshaping Software Development: Trends ...",
+      "old_score": 0.9,
+      "new_score": 0.95,
+      "old_status": "approved",
+      "new_status": "approved",
+      "flagged": false,
+      "reason": "Market trends in AI coding agents are now central to Linear's strategy."
+    },
+    {
+      "title": "Linear vs Asana 2026: Which Tool Fits Dev Teams?",
+      "old_score": 0.9,
+      "new_score": 0.3,
+      "old_status": "approved",
+      "new_status": "flagged_low_relevance",
+      "flagged": true,
+      "reason": "Asana is no longer a primary strategic focus for Linear's engineering-centric pivot."
+    }
+  ],
+  "recommended_new_sample": []
+}
