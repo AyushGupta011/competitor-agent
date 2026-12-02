@@ -1,4 +1,17 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+function getApiUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (configured) {
+    return configured.replace(/\/+$/, "");
+  }
+  if (typeof window !== "undefined") {
+    const { protocol, hostname, port, origin } = window.location;
+    if (hostname === "localhost" || hostname === "127.0.0.1" || port === "3000") {
+      return `${protocol}//${hostname}:8000`;
+    }
+    return origin;
+  }
+  return "";
+}
 
 export interface HealthResponse {
   status: string;
@@ -328,7 +341,7 @@ export interface ContextChangeResponse {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(`${getApiUrl()}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",
@@ -483,7 +496,7 @@ export const api = {
   uploadInternalFile: async (companyId: string, file: File): Promise<InternalUploadResponse> => {
     const form = new FormData();
     form.append("file", file);
-    const res = await fetch(`${API_URL}/api/companies/${companyId}/internal/upload`, {
+    const res = await fetch(`${getApiUrl()}/api/companies/${companyId}/internal/upload`, {
       method: "POST",
       body: form,
     });
@@ -533,7 +546,7 @@ export const api = {
   listBriefs: (companyId: string) =>
     request<BriefResponse[]>(`/api/companies/${companyId}/briefs`),
   getBriefExportUrl: (companyId: string, briefId: string, format: "html" | "email" | "pdf") =>
-    `${API_URL}/api/companies/${companyId}/briefs/${briefId}/export?format=${format}`,
+    `${getApiUrl()}/api/companies/${companyId}/briefs/${briefId}/export?format=${format}`,
   listActions: (companyId: string) =>
     request<ActionItem[]>(`/api/companies/${companyId}/actions`),
   updateAction: (
