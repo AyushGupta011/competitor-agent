@@ -8,11 +8,7 @@ from signal_stack.application.use_cases.audit import MonthlyAuditUseCase
 from signal_stack.application.use_cases.context_change import ContextChangeUseCase
 from signal_stack.application.use_cases.jobs import JobRunnerUseCase
 from signal_stack.domain.entities import AuditReport, JobRun, JobSchedule
-from signal_stack.domain.exceptions import (
-    EntityNotFoundError,
-    LLMBadRequestError,
-    LLMRoutingError,
-)
+from signal_stack.domain.exceptions import EntityNotFoundError
 from signal_stack.domain.value_objects import JobType
 from signal_stack.infrastructure.config import get_settings
 from signal_stack.infrastructure.db.repositories import (
@@ -220,10 +216,6 @@ async def trigger_context_change(
         )
     except EntityNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except LLMBadRequestError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except LLMRoutingError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
 
     return ContextChangeResponse(
         company_id=res.company_id,

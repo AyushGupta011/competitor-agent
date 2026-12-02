@@ -8,8 +8,6 @@ from signal_stack.application.use_cases.interview import AdaptiveInterviewUseCas
 from signal_stack.domain.entities import InterviewTurn
 from signal_stack.domain.exceptions import (
     EntityNotFoundError,
-    LLMBadRequestError,
-    LLMRoutingError,
     ValidationRuleError,
 )
 from signal_stack.interface.deps import get_interview_use_case
@@ -75,10 +73,6 @@ async def next_interview_question(
         state, provider, model = await use_case.generate_next_question(company_id)
     except EntityNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except LLMBadRequestError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except LLMRoutingError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
     return _state_to_response(state, provider=provider, model=model)
 
 

@@ -10,8 +10,6 @@ from signal_stack.application.use_cases.brief import GenerateMondayBriefUseCase
 from signal_stack.domain.entities import Brief, BriefItem
 from signal_stack.domain.exceptions import (
     EntityNotFoundError,
-    LLMBadRequestError,
-    LLMRoutingError,
     ValidationRuleError,
 )
 from signal_stack.infrastructure.db.repositories import (
@@ -69,10 +67,6 @@ async def generate_monday_brief(
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValidationRuleError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    except LLMBadRequestError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except LLMRoutingError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
 
     return _brief_to_response(brief, items)
 

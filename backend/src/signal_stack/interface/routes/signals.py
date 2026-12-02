@@ -7,11 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from signal_stack.application.use_cases.analysis import AnalyzeSnapshotsUseCase
 from signal_stack.domain.entities import Signal
-from signal_stack.domain.exceptions import (
-    EntityNotFoundError,
-    LLMBadRequestError,
-    LLMRoutingError,
-)
+from signal_stack.domain.exceptions import EntityNotFoundError
 from signal_stack.infrastructure.db.repositories import (
     PostgresCompanyRepository,
     PostgresSignalRepository,
@@ -78,10 +74,6 @@ async def analyze_unanalyzed_snapshots(
         res = await use_case.execute(company_id, limit=limit)
     except EntityNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except LLMBadRequestError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except LLMRoutingError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
 
     return AnalyzeRunResponse(
         company_id=res.company_id,

@@ -4,9 +4,11 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
+from signal_stack.domain.exceptions import LLMBadRequestError, LLMRoutingError
 from signal_stack.infrastructure.config import get_settings
 from signal_stack.infrastructure.db.session import _session_factory
 from signal_stack.infrastructure.scheduling.scheduler import create_local_scheduler
@@ -25,6 +27,9 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
@@ -58,6 +63,35 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(LLMBadRequestError)
+async def handle_llm_bad_request(_: Request, exc: LLMBadRequestError) -> JSONResponse:
+    logger.warning("llm_bad_request detail=%s", exc)
+    return JSONResponse(
+        status_code=400,
+        content={"detail": "Unable to process this AI request. Please adjust your input and try again."},
+    )
+
+
+@app.exception_handler(LLMRoutingError)
+async def handle_llm_routing_error(_: Request, exc: LLMRoutingError) -> JSONResponse:
+    logger.error("llm_routing_error detail=%s", exc)
+    return JSONResponse(
+        status_code=502,
+        content={
+            "detail": "The AI service is temporarily busy or unavailable. Please try again in a moment."
+        },
+    )
+
+
+@app.exception_handler(Exception)
+async def handle_unexpected_error(_: Request, exc: Exception) -> JSONResponse:
+    logger.exception("unhandled_server_error: %s", exc)
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "An unexpected server error occurred. Please try again."},
+    )
 
 app.include_router(health_router)
 app.include_router(companies_router)

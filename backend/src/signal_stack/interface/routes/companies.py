@@ -8,8 +8,6 @@ from signal_stack.application.use_cases.research import ResearchCompanyUseCase
 from signal_stack.domain.entities import Company
 from signal_stack.domain.exceptions import (
     EntityNotFoundError,
-    LLMBadRequestError,
-    LLMRoutingError,
     ValidationRuleError,
 )
 from signal_stack.infrastructure.db.repositories import PostgresCompanyRepository
@@ -78,10 +76,6 @@ async def run_company_research(
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValidationRuleError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    except LLMBadRequestError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except LLMRoutingError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
 
     verified_count = sum(1 for f in res.facts if str(f.fact_type) == "verified")
     assumption_count = len(res.facts) - verified_count

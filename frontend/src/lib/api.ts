@@ -340,6 +340,30 @@ export interface ContextChangeResponse {
   llm_model: string | null;
 }
 
+const INTERNAL_LLM_ERROR_PATTERN =
+  /LLMAttemptLog|All models failed|litellm\.|GeminiException|provider=|model=|:free\b/i;
+
+function sanitizeErrorMessage(detail: string, status: number): string {
+  if (INTERNAL_LLM_ERROR_PATTERN.test(detail)) {
+    return "The AI service is temporarily busy or unavailable. Please try again in a moment.";
+  }
+  if (status >= 502 && detail === `HTTP ${status}`) {
+    return "The service is temporarily unavailable. Please try again in a moment.";
+  }
+  return detail;
+}
+
+async function parseApiError(res: Response): Promise<Error> {
+  let detail = `HTTP ${res.status}`;
+  try {
+    const body = (await res.json()) as { detail?: string };
+    if (body.detail) detail = body.detail;
+  } catch {
+    // ignore non-JSON error bodies
+  }
+  return new Error(sanitizeErrorMessage(detail, res.status));
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${getApiUrl()}${path}`, {
     ...init,
@@ -349,14 +373,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     },
   });
   if (!res.ok) {
-    let detail = `HTTP ${res.status}`;
-    try {
-      const body = (await res.json()) as { detail?: string };
-      if (body.detail) detail = body.detail;
-    } catch {
-      // ignore non-JSON error bodies
-    }
-    throw new Error(detail);
+    throw await parseApiError(res);
   }
   return (await res.json()) as T;
 }
@@ -501,14 +518,7 @@ export const api = {
       body: form,
     });
     if (!res.ok) {
-      let detail = `HTTP ${res.status}`;
-      try {
-        const body = (await res.json()) as { detail?: string };
-        if (body.detail) detail = body.detail;
-      } catch {
-        // ignore
-      }
-      throw new Error(detail);
+      throw await parseApiError(res);
     }
     return (await res.json()) as InternalUploadResponse;
   },

@@ -13,8 +13,6 @@ from signal_stack.application.use_cases.discovery import (
 from signal_stack.domain.entities import Source
 from signal_stack.domain.exceptions import (
     EntityNotFoundError,
-    LLMBadRequestError,
-    LLMRoutingError,
     ValidationRuleError,
 )
 from signal_stack.domain.value_objects import SourceCategory
@@ -118,10 +116,6 @@ async def discover_sources(
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValidationRuleError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    except LLMBadRequestError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except LLMRoutingError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
 
     return DiscoveryRunResponse(
         company_id=res.company_id,
