@@ -33,7 +33,7 @@ Key environment variables in `.env`:
 
 - `GEMINI_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` — set at least one
 - `POSTGRES_PORT` — defaults to `5432` (if `5432` is already in use locally, change this e.g. to `5433` and update the port in `DATABASE_URL` and `SYNC_DATABASE_URL` to match)
-- `NEXT_PUBLIC_API_URL` — leave blank locally to auto-detect the backend URL, or set to your deployed API URL in production
+- `NEXT_API_URL` — leave blank locally to auto-detect the backend URL, or set to your deployed API URL in production
 
 ---
 

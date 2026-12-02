@@ -1,5 +1,5 @@
 function getApiUrl(): string {
-  const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
+  const configured = process.env.NEXT_API_URL?.trim();
   if (configured) {
     return configured.replace(/\/+$/, "");
   }
